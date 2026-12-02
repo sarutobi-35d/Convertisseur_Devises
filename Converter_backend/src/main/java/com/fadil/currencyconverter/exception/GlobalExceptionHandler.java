@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.ResourceAccessException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -17,18 +18,25 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidationException(MethodArgumentNotValidException exception, HttpServletRequest request){
 
-        String message = exception
-                .getBindingResult()         //RECUP LES RÉSULTATS DE VALIDATION
-                .getFieldErrors()           // RECUP LES ERREURS ASSOCIÉES AUX CHAMPS DU DTO
-                .get(0)                     //RECUP LA PREMIÈRE ERREUR
-                .getDefaultMessage();       //RECUP LE MESSAGE DÉFINI DANS L'ANNOTATION
+        List<String> messages = exception
+                .getBindingResult()                                     //RECUP LES RÉSULTATS DE VALIDATION
+                .getFieldErrors()                                       // RECUP LES ERREURS ASSOCIÉES AUX CHAMPS DU DTO
+                .stream()
+                .map(error -> error.getDefaultMessage())      //RECUP LE MESSAGE DÉFINI DANS L'ANNOTATION
+                .toList();
+
 
         ErrorResponseDTO errorResponseDTO = new ErrorResponseDTO();
 
         errorResponseDTO.setTimestamp(LocalDateTime.now());
         errorResponseDTO.setStatus(HttpStatus.BAD_REQUEST.value());
         errorResponseDTO.setError(HttpStatus.BAD_REQUEST.getReasonPhrase());
-        errorResponseDTO.setMessage(message);
+
+        if (messages.size() == 1){
+            errorResponseDTO.setMessage(messages.get(0));
+        } else {
+            errorResponseDTO.setMessages(messages);
+        }
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDTO);
     }
