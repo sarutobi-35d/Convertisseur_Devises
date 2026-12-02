@@ -15,7 +15,7 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ConversionServiceTest {
@@ -26,6 +26,7 @@ public class ConversionServiceTest {
     @InjectMocks
     private ConversionService conversionService;
 
+    //TEST DE CONVERSION CLASSIQUE (EUR -> USD)
     @Test
     void shouldConvertCurrencySuccessfully(){
 
@@ -54,6 +55,32 @@ public class ConversionServiceTest {
         assertEquals(new BigDecimal("1.16"), conversionResponseDTO.getExchangeRate());
         assertEquals(new BigDecimal("116.00"), conversionResponseDTO.getConvertedAmount());
         assertEquals(LocalDate.of(2026, 12, 1), conversionResponseDTO.getRateDate());
+
+    }
+
+    //TEST DE CONVERSION D'UNE DEVISE VERS ELLE-MEME
+    @Test
+    void shouldConvertSuccessfullyWhenCurrenciesAreIdentical(){
+
+        ConversionRequestDTO requestDTO = new ConversionRequestDTO();
+
+        requestDTO.setAmount(new BigDecimal("100"));
+        requestDTO.setBaseCurrency("EUR");
+        requestDTO.setTargetCurrency("EUR");
+
+        ConversionResponseDTO responseDTO = conversionService.conversion(requestDTO);
+
+        assertNotNull(responseDTO);
+        assertEquals(new BigDecimal("100"), responseDTO.getAmount());
+        assertEquals("EUR", responseDTO.getBaseCurrency());
+        assertEquals("EUR", responseDTO.getTargetCurrency());
+        assertEquals(BigDecimal.ONE, responseDTO.getExchangeRate());
+        assertEquals(new BigDecimal("100"), responseDTO.getConvertedAmount());
+        assertEquals(LocalDate.now(), responseDTO.getRateDate());
+
+        //VÉRIFIER QUE L'API EXTERNE NE SOIT PAS APPELLÉ
+        verify(frankfurterClient, never())
+                .getExchangeRate(anyString(), anyString());
 
     }
 

@@ -7,6 +7,9 @@ import com.fadil.currencyconverter.dto.ExchangeRateResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 @Service
 @RequiredArgsConstructor
 public class ConversionService {
@@ -14,6 +17,19 @@ public class ConversionService {
     private final FrankfurterClient frankfurterClient;
 
     public ConversionResponseDTO conversion(ConversionRequestDTO requestDTO){
+
+        //CONVERSION D'UNE DEVISE VERS ELLE-MEME
+        if (requestDTO.getBaseCurrency().equals(requestDTO.getTargetCurrency())){
+
+            return new ConversionResponseDTO(
+                    requestDTO.getAmount(),
+                    requestDTO.getBaseCurrency(),
+                    requestDTO.getTargetCurrency(),
+                    BigDecimal.ONE,
+                    requestDTO.getAmount(),
+                    LocalDate.now()
+            );
+        }
 
         //RECUP DU TAUX DE CHANGE
         ExchangeRateResponseDTO exchangeRateResponseDTO = frankfurterClient.getExchangeRate(
