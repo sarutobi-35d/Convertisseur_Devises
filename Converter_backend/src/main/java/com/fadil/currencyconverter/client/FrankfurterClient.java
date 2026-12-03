@@ -1,12 +1,16 @@
 package com.fadil.currencyconverter.client;
 
+import com.fadil.currencyconverter.dto.CurrencyDTO;
 import com.fadil.currencyconverter.dto.ExchangeRateResponseDTO;
 import com.fadil.currencyconverter.exception.ExchangeRateProviderException;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+
+import java.util.List;
 
 // CETTE CLASSE PERMET DE COMMUNIQUER AVEC L'API EXTERNE ET UTILISE RestClient CONFIGURÉ AVANT.
 //C'EST LÀ QUE NOUS ECRIVONS LES METHODES RELATIVES AUX RESSOURCES QU'ON SOUHAITE CONSOMMÉES DU FOURNISSEUR EXTERNE.
@@ -40,6 +44,23 @@ public class FrankfurterClient {
             throw new ExchangeRateProviderException("Impossible de contacter le fournisseur d'API. ", e);
         }
 
+    }
+
+    //RECUPÉRATION DES DEVISES DISPONIBLES
+    public List<CurrencyDTO> getCurrencies(){
+
+        try {
+            return restClient.get()
+                    .uri("/currencies")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<CurrencyDTO>>() {});
+
+        } catch (RestClientResponseException exception){
+            throw new ExchangeRateProviderException("Le fournissseur a retourné une erreur HTTP: " +
+                    exception.getStatusCode().value(), exception);
+        } catch (ResourceAccessException exception){
+            throw new ExchangeRateProviderException("Impossible de contacter le fournisseur d'API.", exception);
+        }
     }
 
 }
