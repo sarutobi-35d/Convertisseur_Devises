@@ -53,8 +53,4 @@ public class ConversionService {
         );
     }
 
-    public List<CurrencyDTO> getCurrencies(){
-        return frankfurterClient.getCurrencies();
-    }
-
 }
