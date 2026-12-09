@@ -79,82 +79,126 @@ function App() {
   }
   
 
-  return (
-    <main>
-        <h1>Convertisseur de devises</h1>
+  
+return (
+    <main className="app-container">
+        <section className="converter-card">
 
-          <form onSubmit={handleConvert}>
-              <div>
-                  <label htmlFor="amount">Montant :</label>
-                  <input
-                      id="amount"
-                      type="number"
-                      min="0"
-                      step="any"
-                      value={amount}
-                      onChange={(event) => setAmount(event.target.value)}
-                      placeholder="Saisir un montant"
-                  />
-              </div>
+            <header className="app-header">
+                <div className="app-icon">⇄</div>
+                <h1>Convertisseur de devises</h1>
+                <p>
+                    Convertissez vos devises simplement et consultez
+                    les derniers taux de change disponibles.
+                </p>
+            </header>
 
-              <div>
-                  <label htmlFor="baseCurrency">Devise de départ :</label>
-                  <select
-                      id="baseCurrency"
-                      value={baseCurrency}
-                      onChange={(event) => setBaseCurrency(event.target.value)}
-                  >
-                      {currencies.map((currency) => (
-                          <option
-                              key={currency.iso_code}
-                              value={currency.iso_code}
-                          >
-                              {currency.iso_code} - {currency.name}
-                          </option>
-                      ))}
-                  </select>
-              </div>
+            <form className="converter-form" onSubmit={handleConvert}>
 
-              <div>
-                  <label htmlFor="targetCurrency">Devise cible :</label>
-                  <select
-                      id="targetCurrency"
-                      value={targetCurrency}
-                      onChange={(event) => setTargetCurrency(event.target.value)}
-                  >
-                      {currencies.map((currency) => (
-                          <option
-                              key={currency.iso_code}
-                              value={currency.iso_code}
-                          >
-                              {currency.iso_code} - {currency.name}
-                          </option>
-                      ))}
-                  </select>
-              </div>
+                <div className="form-group">
+                    <label htmlFor="amount">Montant à convertir</label>
+                    <input
+                        id="amount"
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={amount}
+                        onChange={(event) => setAmount(event.target.value)}
+                        placeholder="Ex. : 100"
+                    />
+                </div>
 
-              <button type="submit" disabled={isConverting}>
-                  {isConverting ? "Conversion en cours..." : "Convertir"}  
-              </button>
+                <div className="currency-fields">
+                    <div className="form-group">
+                        <label htmlFor="baseCurrency">De</label>
+                        <select
+                            id="baseCurrency"
+                            value={baseCurrency}
+                            onChange={(event) => setBaseCurrency(event.target.value)}
+                        >
+                            {currencies.map((currency) => (
+                                <option
+                                    key={currency.iso_code}
+                                    value={currency.iso_code}
+                                >
+                                    {currency.iso_code} - {currency.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-          </form>
+                    <div className="form-group">
+                        <label htmlFor="targetCurrency">Vers</label>
+                        <select
+                            id="targetCurrency"
+                            value={targetCurrency}
+                            onChange={(event) => setTargetCurrency(event.target.value)}
+                        >
+                            {currencies.map((currency) => (
+                                <option
+                                    key={currency.iso_code}
+                                    value={currency.iso_code}
+                                >
+                                    {currency.iso_code} - {currency.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
 
-          {conversionError && (
-            <p style={{color: "red"}} >{conversionError}</p>
-          )}
+                <button
+                    className="convert-button"
+                    type="submit"
+                    disabled={isConverting}
+                >
+                    {isConverting ? "Conversion en cours..." : "Convertir"}
+                </button>
 
-          {conversionResult && (
-              <section>
-                  <h2>Résultat de la conversion</h2>
-                  <p>
-                      {conversionResult.amount} {conversionResult.baseCurrency}
-                      {" = "}
-                      {conversionResult.convertedAmount} {conversionResult.targetCurrency}
-                  </p>
-              </section>
-          )}
+            </form>
+
+            {conversionError && (
+                <div className="error-message">
+                    {conversionError}
+                </div>
+            )}
+
+            {conversionResult && (
+                <section className="result-card">
+                    <p className="result-label">Résultat de la conversion</p>
+
+                    <h2>
+                        {conversionResult.convertedAmount}{" "}
+                        {conversionResult.targetCurrency}
+                    </h2>
+
+                    <p className="result-description">
+                        {conversionResult.amount} {conversionResult.baseCurrency}
+                        {" = "}
+                        {conversionResult.convertedAmount}{" "}
+                        {conversionResult.targetCurrency}
+                    </p>
+
+                    <div className="result-details">
+                        <p>
+                            Taux de change :{" "}
+                            <strong>{conversionResult.exchangeRate}</strong>
+                        </p>
+                        <p>
+                            Date du taux :{" "}
+                            <strong>{conversionResult.rateDate}</strong>
+                        </p>
+                    </div>
+                </section>
+            )}
+
+            <footer className="app-footer">
+                Taux de change fournis par Frankfurter
+            </footer>
+
+        </section>
     </main>
-  );
+);
+
 
 
   // return (

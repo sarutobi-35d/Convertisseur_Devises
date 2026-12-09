@@ -1,0 +1,200 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f5f9;
+    color: #1e293b;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.converter-card {
+    width: 100%;
+    max-width: 550px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.app-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    border-radius: 15px;
+    background-color: #e8efff;
+    color: #3159c9;
+    font-size: 30px;
+}
+
+.app-header h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.app-header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3159c9;
+    box-shadow: 0 0 0 3px rgba(49, 89, 201, 0.12);
+}
+
+.currency-fields {
+    display: flex;
+    gap: 15px;
+}
+
+.convert-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background-color: #3159c9;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.convert-button:hover {
+    background-color: #2446a8;
+}
+
+.convert-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.result-card {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    background-color: #eff6ff;
+    border: 1px solid #dbeafe;
+}
+
+.result-label {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.result-card h2 {
+    color: #2446a8;
+    font-size: 30px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.result-description {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.result-details {
+    border-top: 1px solid #dbeafe;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.result-details strong {
+    color: #334155;
+}
+
+.app-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .converter-card {
+        padding: 25px 20px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+
+    .currency-fields {
+        flex-direction: column;
+    }
+
+    .result-card h2 {
+        font-size: 25px;
+    }
+}
